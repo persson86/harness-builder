@@ -16,13 +16,9 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 ## 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+Check the request and existing decisions first. Respect scope and prior authorization. If permission is missing or competing interpretations would be costly to undo, explain the issue and ask before that action. Continue independent work. Suggest a simpler approach when warranted.
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+At handoff, surface material uncertainty and choices left open that change what the user gets, even if you are confident. State the concrete consequence and, when useful, a viable alternative. Mention any unverified behavior that could change the user’s decision in the response itself. Skip trivial details. Avoid a mandatory section and never infer a lasting preference from silence.
 
 ## 2. Simplicity First
 

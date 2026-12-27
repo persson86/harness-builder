@@ -65,6 +65,12 @@ echo "[integration] clean install and verify"
 touch "$JUNK_FILE"
 CLEAN="$TMP_ROOT/clean"
 install_into "$CLEAN" >/dev/null
+for adapter in AGENTS.md CLAUDE.md; do
+  assert "handoff includes confident choices in $adapter" grep -Fq 'even if you are confident' "$CLEAN/$adapter"
+  assert "outside scope still requires permission in $adapter" grep -Fq 'requires explicit confirmation in the chat before executing' "$CLEAN/$adapter"
+  assert "preserve scope in $adapter" grep -Fq 'Respect scope and prior authorization' "$CLEAN/$adapter"
+  assert "no inferred preference in $adapter" grep -Fq 'never infer a lasting preference from silence' "$CLEAN/$adapter"
+done
 (cd "$CLEAN" && bash harness/scripts/verify.sh --quiet)
 assert_file "$CLEAN/.claude/settings.json"
 assert_jq "$CLEAN/.claude/settings.json" '.statusLine.command == "$CLAUDE_PROJECT_DIR/statusline-command.sh"' "clean install should include statusline"

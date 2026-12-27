@@ -4,6 +4,8 @@
 # Track package metadata and installer
 !.gitignore
 !README.md
+!RELEASE.md
+!CHANGELOG.md
 !VERSION
 !install.sh
 

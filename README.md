@@ -3,6 +3,16 @@
 Versioned harness config for coding agents: behavior guidelines, Claude settings,
 quality gates, statusline, and design guidance.
 
+## Decisions at handoff
+
+When a request leaves an important choice open, describe the effect in the final
+response. For example, a browser-wide filter can carry over to a different user
+profile. Mention relevant untested behavior and offer an alternative when it
+helps. Routine changes need no extra checklist. Check prior decisions before
+asking. Project scope and service-specific approvals still apply.
+
+See [release instructions](RELEASE.md) and [change history](CHANGELOG.md).
+
 ## Install
 
 From a local clone:
